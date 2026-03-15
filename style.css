@@ -1,0 +1,920 @@
+/* ============================================================
+   NAANDI FOUNDATION — 16-DAY TRAINING PROGRAM
+   style.css — All styles for the website
+   ============================================================ */
+
+
+/* ── 1. CSS VARIABLES (Design tokens) ────────────────────── */
+:root {
+  /* Colors */
+  --white:        #ffffff;
+  --bg:           #f7f9fc;
+  --bg-tinted:    #eef3f9;
+  --primary:      #2563eb;          /* Blue */
+  --primary-dark: #1d4ed8;
+  --accent:       #0ea5e9;          /* Sky blue */
+  --green:        #16a34a;
+  --text-dark:    #111827;
+  --text-mid:     #374151;
+  --text-soft:    #6b7280;
+  --border:       #e5e7eb;
+  --shadow-sm:    0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md:    0 8px 32px rgba(0,0,0,0.10);
+  --shadow-lg:    0 20px 60px rgba(0,0,0,0.14);
+
+  /* Card gradient colors — each card gets a different palette */
+  --card-0-from: #eff6ff;  --card-0-to: #dbeafe;  --card-0-accent: #2563eb;
+  --card-1-from: #f0fdf4;  --card-1-to: #dcfce7;  --card-1-accent: #16a34a;
+  --card-2-from: #fff7ed;  --card-2-to: #fed7aa;  --card-2-accent: #ea580c;
+  --card-3-from: #fdf4ff;  --card-3-to: #e9d5ff;  --card-3-accent: #9333ea;
+  --card-4-from: #fef2f2;  --card-4-to: #fecaca;  --card-4-accent: #dc2626;
+  --card-5-from: #f0fdfa;  --card-5-to: #ccfbf1;  --card-5-accent: #0d9488;
+
+  /* Typography */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Spacing */
+  --section-pad: 96px 0;
+  --container:   1100px;
+  --radius:      16px;
+  --radius-sm:   8px;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ── 2. RESET & BASE ─────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;  /* smooth scrolling when clicking nav links */
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a  { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* ── 3. REUSABLE UTILITY CLASSES ─────────────────────────── */
+
+/* Centered container with max width */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Standard section padding */
+.section {
+  padding: var(--section-pad);
+}
+
+/* Slightly tinted alternate sections */
+.section-tinted {
+  background: var(--bg-tinted);
+}
+
+/* Section heading block */
+.section-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  color: var(--text-dark);
+  margin: 8px 0;
+}
+
+.section-header p {
+  color: var(--text-soft);
+  font-size: 1.05rem;
+  font-weight: 300;
+}
+
+/* Small tag above a heading */
+.section-tag {
+  display: inline-block;
+  padding: 4px 16px;
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--primary);
+  border-radius: 40px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+
+/* ── 4. NAVBAR ───────────────────────────────────────────── */
+.navbar {
+  position: fixed;             /* stays at top on scroll */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px); /* frosted glass effect */
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s var(--ease);
+}
+
+/* JavaScript adds this class when user scrolls down */
+.navbar.scrolled {
+  box-shadow: var(--shadow-md);
+}
+
+.nav-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-dark);
+}
+
+.logo-icon { font-size: 1.3rem; }
+
+/* Desktop nav links */
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  transition: color 0.2s;
+  position: relative;
+}
+
+/* Animated underline on hover */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: width 0.25s var(--ease);
+}
+
+.nav-links a:hover { color: var(--primary); }
+.nav-links a:hover::after { width: 100%; }
+
+/* Hamburger button — hidden on desktop */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-dark);
+  border-radius: 2px;
+  transition: all 0.3s var(--ease);
+}
+
+/* Hamburger animation when open */
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile menu — hidden by default */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  padding: 12px 24px 20px;
+  border-top: 1px solid var(--border);
+  background: rgba(255,255,255,0.98);
+  gap: 4px;
+}
+
+.mobile-menu a {
+  display: block;
+  padding: 10px 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  border-bottom: 1px solid var(--border);
+  transition: color 0.2s;
+}
+
+.mobile-menu a:hover { color: var(--primary); }
+
+/* Show mobile menu when .is-open is added by JS */
+.mobile-menu.is-open { display: flex; }
+
+
+/* ── 5. HERO SECTION ─────────────────────────────────────── */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 100px 24px 60px;
+  background: linear-gradient(160deg, #f0f7ff 0%, #fafafa 50%, #f0fdf4 100%);
+}
+
+/* Decorative blobs */
+.hero-bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+.blob-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #bfdbfe, transparent);
+  top: -200px;
+  right: -150px;
+}
+
+.blob-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #bbf7d0, transparent);
+  bottom: -100px;
+  left: -100px;
+}
+
+.hero-content {
+  position: relative;
+  max-width: 720px;
+  text-align: center;
+}
+
+/* Entrance animation */
+.fade-in {
+  animation: fadeInUp 0.9s var(--ease) both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-tag {
+  display: inline-block;
+  padding: 6px 18px;
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--primary);
+  border-radius: 40px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1.15;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--primary);
+}
+
+.hero-desc {
+  font-size: 1.1rem;
+  color: var(--text-soft);
+  font-weight: 300;
+  max-width: 560px;
+  margin: 0 auto 36px;
+  line-height: 1.75;
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 14px 36px;
+  background: var(--primary);
+  color: var(--white);
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+  box-shadow: 0 4px 20px rgba(37,99,235,0.3);
+}
+
+.hero-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(37,99,235,0.4);
+}
+
+/* Stat pills row */
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.stat-pill {
+  display: inline-block;
+  padding: 8px 18px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  box-shadow: var(--shadow-sm);
+}
+
+
+/* ── 6. ABOUT SECTION ────────────────────────────────────── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.about-text p {
+  color: var(--text-mid);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 16px;
+  font-weight: 300;
+}
+
+.about-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.about-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.about-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.about-card-icon { font-size: 1.5rem; flex-shrink: 0; }
+.about-card h4   { font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; }
+.about-card p    { font-size: 0.82rem; color: var(--text-soft); line-height: 1.5; }
+
+
+/* ── 7. OVERVIEW STEPS ───────────────────────────────────── */
+.overview-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.overview-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.overview-step:last-child { border-bottom: none; }
+
+.step-number {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 400;
+  color: rgba(37,99,235,0.12);
+  line-height: 1;
+  flex-shrink: 0;
+  width: 80px;
+  text-align: center;
+}
+
+.step-content h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-dark);
+}
+
+.step-content p {
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+
+/* ── 8. STACKED CARD ANIMATION ───────────────────────────── */
+
+/* 
+  The stack container creates a sticky area.
+  It is made taller (600vh = 6 screen heights) to give
+  enough scroll room for 6 cards to animate one by one.
+*/
+.stack-container {
+  position: relative;
+  height: 600vh;  /* 100vh per card × 6 cards */
+}
+
+/*
+  The sticky wrapper is what actually sticks to the screen.
+  Cards are positioned inside this.
+*/
+.stack-card {
+  position: sticky;
+  top: 120px;        /* offset from top so navbar doesn't overlap */
+  margin: 0 auto;
+  max-width: 700px;
+  cursor: default;
+
+  /* 
+    Each card has perspective for the 3D effect.
+    The card starts "behind" and rotates into view.
+  */
+  perspective: 1200px;
+}
+
+/* The inner div is what gets the 3D transform */
+.stack-card-inner {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 48px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+
+  /* Starting state — hidden below */
+  opacity: 0;
+  transform: rotateX(20deg) translateY(40px) scale(0.95);
+  transform-origin: center bottom;
+
+  /* Smooth 3D transition */
+  transition:
+    opacity       0.6s var(--ease),
+    transform     0.6s var(--ease),
+    box-shadow    0.3s var(--ease);
+  
+  will-change: transform, opacity;
+}
+
+/* ACTIVE STATE — card is in full view */
+.stack-card.is-active .stack-card-inner {
+  opacity: 1;
+  transform: rotateX(0deg) translateY(0px) scale(1);
+  box-shadow: var(--shadow-lg);
+}
+
+/* PAST STATE — card slides up and fades as next card comes in */
+.stack-card.is-past .stack-card-inner {
+  opacity: 0.12;
+  transform: rotateX(-8deg) translateY(-24px) scale(0.96);
+}
+
+/* Each card gets its own gradient background */
+.stack-card[data-index="0"] .stack-card-inner { background: linear-gradient(135deg, var(--card-0-from), var(--card-0-to)); }
+.stack-card[data-index="1"] .stack-card-inner { background: linear-gradient(135deg, var(--card-1-from), var(--card-1-to)); }
+.stack-card[data-index="2"] .stack-card-inner { background: linear-gradient(135deg, var(--card-2-from), var(--card-2-to)); }
+.stack-card[data-index="3"] .stack-card-inner { background: linear-gradient(135deg, var(--card-3-from), var(--card-3-to)); }
+.stack-card[data-index="4"] .stack-card-inner { background: linear-gradient(135deg, var(--card-4-from), var(--card-4-to)); }
+.stack-card[data-index="5"] .stack-card-inner { background: linear-gradient(135deg, var(--card-5-from), var(--card-5-to)); }
+
+/* Card content styles */
+.card-number {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 16px;
+}
+
+.card-emoji {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  line-height: 1;
+}
+
+.stack-card-inner h3 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  margin-bottom: 16px;
+  color: var(--text-dark);
+}
+
+.stack-card-inner p {
+  font-size: 1rem;
+  color: var(--text-mid);
+  line-height: 1.75;
+  font-weight: 300;
+  margin-bottom: 24px;
+}
+
+/* Tag pills inside cards */
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card-tags span {
+  padding: 4px 14px;
+  background: rgba(0,0,0,0.07);
+  border-radius: 40px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-mid);
+}
+
+/* Navigation dots below the cards */
+.stack-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 32px;
+  position: relative;
+  z-index: 10;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border);
+  border: none;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+  padding: 0;
+}
+
+.dot.active {
+  background: var(--primary);
+  transform: scale(1.4);
+}
+
+/* Hint text below cards */
+.scroll-hint {
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  margin-top: 20px;
+  opacity: 1;
+  transition: opacity 0.4s;
+}
+
+.scroll-hint.hidden { opacity: 0; }
+
+
+/* ── 9. ACTIVITY GRID ────────────────────────────────────── */
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.activity-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  text-align: center;
+  transition: transform 0.25s, box-shadow 0.25s;
+  box-shadow: var(--shadow-sm);
+}
+
+.activity-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.activity-icon {
+  font-size: 2.4rem;
+  margin-bottom: 14px;
+}
+
+.activity-card h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--text-dark);
+}
+
+.activity-card p {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+
+/* ── 10. CERTIFICATE SECTION ─────────────────────────────── */
+.cert-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* Decorative certificate card */
+.cert-card {
+  perspective: 1000px;
+}
+
+.cert-border {
+  background: linear-gradient(135deg, #fefce8, #fef9c3, #fefce8);
+  border: 2px solid #fbbf24;
+  border-radius: 20px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow:
+    var(--shadow-md),
+    inset 0 0 0 6px rgba(251,191,36,0.15);
+  transition: transform 0.4s var(--ease);
+}
+
+.cert-border:hover {
+  transform: rotateY(4deg) rotateX(2deg);
+}
+
+.cert-logo      { font-size: 2.5rem; margin-bottom: 8px; }
+.cert-issuer    { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #92400e; margin-bottom: 12px; }
+.cert-title-text { font-family: var(--font-display); font-size: 1.6rem; color: var(--text-dark); margin-bottom: 16px; }
+.cert-body-text  { font-size: 0.85rem; color: var(--text-soft); line-height: 1.7; margin-bottom: 20px; font-weight: 300; }
+.cert-details   { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-soft); margin-bottom: 20px; }
+.cert-seal      { font-family: var(--font-display); font-size: 1.1rem; color: #d97706; letter-spacing: 0.1em; }
+
+/* Certificate description list */
+.cert-text h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: var(--text-dark);
+}
+
+.cert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cert-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.95rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+
+.cert-check {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  background: var(--green);
+  color: var(--white);
+  border-radius: 50%;
+  font-size: 0.7rem;
+  text-align: center;
+  line-height: 22px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+
+/* ── 11. LEARNING CARDS ──────────────────────────────────── */
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.learning-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.learning-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.learning-icon   { font-size: 2rem; margin-bottom: 12px; }
+.learning-card h4 { font-size: 1rem; font-weight: 600; margin-bottom: 10px; }
+.learning-card p  { font-size: 0.88rem; color: var(--text-soft); line-height: 1.6; font-weight: 300; margin-bottom: 16px; }
+
+/* Animated progress bar */
+.progress-bar {
+  height: 6px;
+  background: var(--bg-tinted);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;                          /* starts at 0 */
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: 4px;
+  transition: width 1s var(--ease);  /* JS will set the final width */
+}
+
+/* When parent is revealed (animated in), the bar fills */
+.learning-card.is-revealed .progress-fill {
+  width: var(--width);               /* uses the inline style --width value */
+}
+
+.progress-label {
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  font-weight: 500;
+}
+
+
+/* ── 12. FOOTER ──────────────────────────────────────────── */
+.footer {
+  background: #0f172a;    /* very dark navy */
+  color: rgba(255,255,255,0.85);
+  padding: 60px 0 32px;
+}
+
+.footer-top {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.footer .nav-logo,
+.footer .logo-text { color: var(--white); }
+
+.footer-tagline {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.5);
+  font-weight: 300;
+}
+
+.footer-divider {
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin-bottom: 32px;
+}
+
+.footer-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.footer-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.65);
+}
+
+.footer-icon { font-size: 1.1rem; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 24px;
+  text-align: center;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.4);
+}
+
+
+/* ── 13. SCROLL REVEAL ANIMATION ─────────────────────────── */
+
+/*
+  Elements with class "reveal" start invisible and slightly
+  moved down. JavaScript adds "is-visible" when they enter
+  the viewport, triggering the animation.
+*/
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered delay for cards in a grid */
+.about-card:nth-child(2)    { transition-delay: 0.1s; }
+.about-card:nth-child(3)    { transition-delay: 0.2s; }
+.about-card:nth-child(4)    { transition-delay: 0.3s; }
+
+.activity-card:nth-child(2) { transition-delay: 0.1s; }
+.activity-card:nth-child(3) { transition-delay: 0.2s; }
+.activity-card:nth-child(4) { transition-delay: 0.0s; }
+.activity-card:nth-child(5) { transition-delay: 0.1s; }
+.activity-card:nth-child(6) { transition-delay: 0.2s; }
+
+.learning-card:nth-child(2) { transition-delay: 0.1s; }
+.learning-card:nth-child(3) { transition-delay: 0.2s; }
+.learning-card:nth-child(4) { transition-delay: 0.0s; }
+.learning-card:nth-child(5) { transition-delay: 0.1s; }
+.learning-card:nth-child(6) { transition-delay: 0.2s; }
+
+
+/* ── 14. RESPONSIVE — TABLET & MOBILE ───────────────────── */
+
+@media (max-width: 900px) {
+  /* About grid — stack vertically */
+  .about-grid { grid-template-columns: 1fr; }
+
+  /* Activity and learning grids — 2 columns */
+  .activity-grid  { grid-template-columns: repeat(2, 1fr); }
+  .learning-grid  { grid-template-columns: repeat(2, 1fr); }
+
+  /* Certificate — stack vertically */
+  .cert-wrapper { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  /* Hide desktop nav links, show hamburger */
+  .nav-links  { display: none; }
+  .hamburger  { display: flex; }
+
+  :root { --section-pad: 64px 0; }
+
+  /* Single column grids */
+  .activity-grid  { grid-template-columns: 1fr; }
+  .learning-grid  { grid-template-columns: 1fr; }
+  .about-cards    { grid-template-columns: 1fr; }
+
+  /* Overview steps */
+  .overview-step  { flex-direction: column; gap: 8px; }
+  .step-number    { width: auto; font-size: 2rem; }
+
+  /* Stacked cards */
+  .stack-card { top: 80px; }
+  .stack-card-inner { padding: 28px 22px; }
+  .stack-card-inner h3 { font-size: 1.5rem; }
+
+  /* Footer bottom — stack */
+  .footer-bottom { flex-direction: column; align-items: center; }
+}

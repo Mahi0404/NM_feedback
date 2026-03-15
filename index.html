@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Naandi Foundation — 16-Day Training Program</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <!-- Our stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =============================================
+       NAVIGATION BAR
+  ============================================== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-icon">🌱</span>
+        <span class="logo-text">Naandi Foundation</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#modules">Modules</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#certificate">Certificate</a></li>
+        <li><a href="#students">Students</a></li>
+      </ul>
+      <!-- Mobile hamburger button -->
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <ul class="mobile-menu" id="mobileMenu">
+      <li><a href="#home"        onclick="closeMobileMenu()">Home</a></li>
+      <li><a href="#about"       onclick="closeMobileMenu()">About</a></li>
+      <li><a href="#modules"     onclick="closeMobileMenu()">Modules</a></li>
+      <li><a href="#activities"  onclick="closeMobileMenu()">Activities</a></li>
+      <li><a href="#certificate" onclick="closeMobileMenu()">Certificate</a></li>
+      <li><a href="#students"    onclick="closeMobileMenu()">Students</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- =============================================
+       SECTION 1 — HERO / HOME
+  ============================================== -->
+  <section id="home" class="hero-section">
+    <div class="hero-bg-blob blob-1"></div>
+    <div class="hero-bg-blob blob-2"></div>
+
+    <div class="hero-content fade-in">
+      <!-- Small label tag -->
+      <div class="hero-tag">16-Day Skill Development Training</div>
+
+      <!-- Main heading -->
+      <h1 class="hero-title">
+        Empowering Students<br/>
+        <em>One Skill at a Time</em>
+      </h1>
+
+      <!-- Short description -->
+      <p class="hero-desc">
+        A transformative training program conducted by <strong>Naandi Foundation</strong>
+        at Government Women's College Alangulam, Tirunelveli — building confidence,
+        career skills, and bright futures.
+      </p>
+
+      <!-- Scroll CTA -->
+      <a href="#about" class="hero-btn">Explore the Journey ↓</a>
+
+      <!-- Quick stat pills -->
+      <div class="hero-stats">
+        <div class="stat-pill">📅 16 Days</div>
+        <div class="stat-pill">👩‍🎓 Students Trained</div>
+        <div class="stat-pill">📜 Certificates Awarded</div>
+        <div class="stat-pill">📍 Alangulam, Tirunelveli</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       SECTION 2 — ABOUT NAANDI FOUNDATION
+  ============================================== -->
+  <section id="about" class="section">
+    <div class="container">
+
+      <!-- Section heading -->
+      <div class="section-header reveal">
+        <span class="section-tag">Who We Are</span>
+        <h2>About Naandi Foundation</h2>
+        <p>A mission-driven non-profit changing lives across India</p>
+      </div>
+
+      <!-- Two-column layout -->
+      <div class="about-grid">
+
+        <!-- Left: Description -->
+        <div class="about-text reveal">
+          <p>
+            <strong>Naandi Foundation</strong> is a prominent non-profit organization
+            in India dedicated to improving lives through education, youth employability,
+            agriculture, and community development.
+          </p>
+          <p>
+            Founded with a vision to serve marginalized communities, Naandi collaborates
+            with governments, corporations, and grassroots organizations to create
+            sustainable impact at scale.
+          </p>
+          <p>
+            Their employability programs specifically focus on equipping young people —
+            especially women from rural and semi-urban areas — with the skills,
+            confidence, and awareness needed to enter the modern workforce.
+          </p>
+        </div>
+
+        <!-- Right: Highlight cards -->
+        <div class="about-cards reveal">
+          <div class="about-card">
+            <span class="about-card-icon">🎓</span>
+            <div>
+              <h4>Education</h4>
+              <p>Quality education programs for underprivileged children and youth</p>
+            </div>
+          </div>
+          <div class="about-card">
+            <span class="about-card-icon">💼</span>
+            <div>
+              <h4>Employability</h4>
+              <p>Skill training to connect young people with career opportunities</p>
+            </div>
+          </div>
+          <div class="about-card">
+            <span class="about-card-icon">🌾</span>
+            <div>
+              <h4>Agriculture</h4>
+              <p>Supporting farmers with sustainable and modern farming practices</p>
+            </div>
+          </div>
+          <div class="about-card">
+            <span class="about-card-icon">🤝</span>
+            <div>
+              <h4>Community</h4>
+              <p>Building stronger, self-reliant communities across rural India</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       SECTION 3 — PROGRAM OVERVIEW
+  ============================================== -->
+  <section id="overview" class="section section-tinted">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <span class="section-tag">The Program</span>
+        <h2>Program Overview</h2>
+        <p>What the 16-day training was all about</p>
+      </div>
+
+      <!-- Overview timeline steps -->
+      <div class="overview-steps">
+
+        <div class="overview-step reveal">
+          <div class="step-number">01</div>
+          <div class="step-content">
+            <h3>Employability Skills</h3>
+            <p>Practical skills that employers look for — communication, confidence,
+               teamwork, and professional etiquette were taught through interactive sessions.</p>
+          </div>
+        </div>
+
+        <div class="overview-step reveal">
+          <div class="step-number">02</div>
+          <div class="step-content">
+            <h3>Personality Development</h3>
+            <p>Students participated in activities that helped them discover their
+               strengths, overcome stage fear, and develop a positive professional identity.</p>
+          </div>
+        </div>
+
+        <div class="overview-step reveal">
+          <div class="step-number">03</div>
+          <div class="step-content">
+            <h3>Career Readiness</h3>
+            <p>From writing the perfect resume to cracking an interview, the training
+               prepared students step-by-step for real-world career opportunities.</p>
+          </div>
+        </div>
+
+        <div class="overview-step reveal">
+          <div class="step-number">04</div>
+          <div class="step-content">
+            <h3>Digital & Practical Knowledge</h3>
+            <p>Basic computer skills and digital literacy were introduced so students
+               could confidently navigate modern workplaces and online environments.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       SECTION 4 — TRAINING MODULES
+       (3D STACKED CARD SCROLL ANIMATION)
+  ============================================== -->
+  <section id="modules" class="section">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <span class="section-tag">What We Learned</span>
+        <h2>Training Modules</h2>
+        <p>Scroll through the key skills covered during the 16-day program</p>
+      </div>
+
+      <!-- 
+        STACKED CARD CONTAINER
+        JavaScript will animate these as the user scrolls.
+        Each card = one training module.
+      -->
+      <div class="stack-container" id="cardStack">
+
+        <!-- Card 1 -->
+        <div class="stack-card" data-index="0">
+          <div class="stack-card-inner">
+            <div class="card-number">Module 01</div>
+            <div class="card-emoji">🗣️</div>
+            <h3>Communication Skills</h3>
+            <p>
+              Students practiced <strong>English communication</strong>, speaking confidence,
+              and expressing ideas clearly. Through role-play and group exercises,
+              they learned how to present thoughts in a structured, confident manner.
+            </p>
+            <div class="card-tags">
+              <span>Speaking</span>
+              <span>Listening</span>
+              <span>Expression</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="stack-card" data-index="1">
+          <div class="stack-card-inner">
+            <div class="card-number">Module 02</div>
+            <div class="card-emoji">💼</div>
+            <h3>Interview Preparation</h3>
+            <p>
+              Students learned how to <strong>attend interviews</strong>, answer HR questions,
+              and present themselves professionally. Mock interviews gave hands-on experience
+              so real interviews felt familiar and manageable.
+            </p>
+            <div class="card-tags">
+              <span>Mock Interviews</span>
+              <span>HR Questions</span>
+              <span>Body Language</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="stack-card" data-index="2">
+          <div class="stack-card-inner">
+            <div class="card-number">Module 03</div>
+            <div class="card-emoji">📄</div>
+            <h3>Resume Building</h3>
+            <p>
+              Students were taught how to <strong>create a proper resume</strong>
+              highlighting their skills, education, and achievements. They learned
+              what recruiters look for and how to make a strong first impression on paper.
+            </p>
+            <div class="card-tags">
+              <span>Resume Format</span>
+              <span>Skills Section</span>
+              <span>Achievements</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="stack-card" data-index="3">
+          <div class="stack-card-inner">
+            <div class="card-number">Module 04</div>
+            <div class="card-emoji">🤝</div>
+            <h3>Teamwork Activities</h3>
+            <p>
+              Group activities helped students improve <strong>collaboration, leadership,
+              and problem-solving</strong>. Working in teams, they discovered the value
+              of listening to others and contributing ideas constructively.
+            </p>
+            <div class="card-tags">
+              <span>Collaboration</span>
+              <span>Leadership</span>
+              <span>Problem Solving</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="stack-card" data-index="4">
+          <div class="stack-card-inner">
+            <div class="card-number">Module 05</div>
+            <div class="card-emoji">⭐</div>
+            <h3>Confidence Building</h3>
+            <p>
+              Interactive sessions helped students <strong>overcome stage fear</strong>
+              and build self-confidence. Public speaking exercises, storytelling activities,
+              and positive reinforcement sessions transformed hesitant students into
+              poised speakers.
+            </p>
+            <div class="card-tags">
+              <span>Stage Confidence</span>
+              <span>Public Speaking</span>
+              <span>Self-Belief</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="stack-card" data-index="5">
+          <div class="stack-card-inner">
+            <div class="card-number">Module 06</div>
+            <div class="card-emoji">💻</div>
+            <h3>Basic Digital Skills</h3>
+            <p>
+              Students learned <strong>basic computer and digital knowledge</strong>
+              required for modern workplaces. Typing, using email professionally,
+              and navigating digital tools were all introduced to prepare them
+              for technology-driven work environments.
+            </p>
+            <div class="card-tags">
+              <span>Computer Basics</span>
+              <span>Digital Tools</span>
+              <span>Online Skills</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end .stack-container -->
+
+      <!-- Navigation dots for stacked cards -->
+      <div class="stack-dots" id="stackDots">
+        <button class="dot active" data-target="0" aria-label="Module 1"></button>
+        <button class="dot" data-target="1" aria-label="Module 2"></button>
+        <button class="dot" data-target="2" aria-label="Module 3"></button>
+        <button class="dot" data-target="3" aria-label="Module 4"></button>
+        <button class="dot" data-target="4" aria-label="Module 5"></button>
+        <button class="dot" data-target="5" aria-label="Module 6"></button>
+      </div>
+
+      <!-- Scroll hint text -->
+      <p class="scroll-hint" id="scrollHint">↓ Scroll to explore each module</p>
+
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       SECTION 5 — DAILY ACTIVITIES
+  ============================================== -->
+  <section id="activities" class="section section-tinted">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <span class="section-tag">Day by Day</span>
+        <h2>Daily Activities</h2>
+        <p>How each day of the training was structured</p>
+      </div>
+
+      <!-- Activity grid -->
+      <div class="activity-grid">
+
+        <div class="activity-card reveal">
+          <div class="activity-icon">💬</div>
+          <h4>Group Discussions</h4>
+          <p>Students engaged in structured group discussions on real-life topics,
+             learning to articulate opinions clearly and respectfully.</p>
+        </div>
+
+        <div class="activity-card reveal">
+          <div class="activity-icon">🎤</div>
+          <h4>Presentation Practice</h4>
+          <p>Regular presentation exercises helped students practice standing in
+             front of an audience and delivering ideas with clarity and confidence.</p>
+        </div>
+
+        <div class="activity-card reveal">
+          <div class="activity-icon">🧠</div>
+          <h4>Aptitude Exercises</h4>
+          <p>Logical reasoning and aptitude exercises sharpened students'
+             analytical thinking — an essential skill for competitive exams and interviews.</p>
+        </div>
+
+        <div class="activity-card reveal">
+          <div class="activity-icon">🎮</div>
+          <h4>Personality Development Games</h4>
+          <p>Fun, interactive games made learning engaging while teaching important
+             soft skills like empathy, decision-making, and adaptability.</p>
+        </div>
+
+        <div class="activity-card reveal">
+          <div class="activity-icon">🧭</div>
+          <h4>Career Guidance Sessions</h4>
+          <p>Dedicated sessions gave students clear insights into career pathways,
+             job opportunities, and how to plan their professional journey.</p>
+        </div>
+
+        <div class="activity-card reveal">
+          <div class="activity-icon">📝</div>
+          <h4>Self-Reflection Journals</h4>
+          <p>Students maintained daily reflection notes to track their personal
+             growth and document key takeaways from each training day.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       SECTION 6 — CERTIFICATION
+  ============================================== -->
+  <section id="certificate" class="section">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <span class="section-tag">Recognition</span>
+        <h2>Certification</h2>
+        <p>Every effort was officially recognized</p>
+      </div>
+
+      <!-- Certificate showcase -->
+      <div class="cert-wrapper reveal">
+
+        <!-- Decorative certificate card -->
+        <div class="cert-card">
+          <div class="cert-border">
+            <div class="cert-logo">🌱</div>
+            <div class="cert-issuer">Naandi Foundation</div>
+            <div class="cert-title-text">Certificate of Participation</div>
+            <div class="cert-body-text">
+              This certificate is proudly awarded to students who successfully completed
+              the <strong>16-Day Employability & Personality Development Training Program</strong>
+              conducted at Government Women's College, Alangulam, Tirunelveli District.
+            </div>
+            <div class="cert-details">
+              <span>📍 Alangulam, Tirunelveli</span>
+              <span>📅 16-Day Program</span>
+            </div>
+            <div class="cert-seal">✦ Certified ✦</div>
+          </div>
+        </div>
+
+        <!-- Certificate description text -->
+        <div class="cert-text">
+          <h3>What the Certificate Means</h3>
+          <ul class="cert-list">
+            <li>
+              <span class="cert-check">✔</span>
+              <span>Official recognition of completing a structured skill development program</span>
+            </li>
+            <li>
+              <span class="cert-check">✔</span>
+              <span>Proof of employability and personality training on a student's resume</span>
+            </li>
+            <li>
+              <span class="cert-check">✔</span>
+              <span>A milestone that acknowledges dedication, participation, and growth</span>
+            </li>
+            <li>
+              <span class="cert-check">✔</span>
+              <span>Issued by Naandi Foundation — a credible, nationally recognized organization</span>
+            </li>
+            <li>
+              <span class="cert-check">✔</span>
+              <span>Adds value when applying for jobs, internships, or higher studies</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       SECTION 7 — STUDENT LEARNING OUTCOMES
+  ============================================== -->
+  <section id="students" class="section section-tinted">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <span class="section-tag">Growth & Impact</span>
+        <h2>What Students Gained</h2>
+        <p>The real transformation that happened over 16 days</p>
+      </div>
+
+      <!-- Learning outcome cards -->
+      <div class="learning-grid">
+
+        <div class="learning-card reveal">
+          <div class="learning-icon">🗣️</div>
+          <h4>Improved Communication</h4>
+          <p>Students speak more confidently, structure their thoughts better,
+             and communicate ideas clearly in English and their native language.</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="--width: 90%"></div>
+          </div>
+          <span class="progress-label">Confidence Growth: High</span>
+        </div>
+
+        <div class="learning-card reveal">
+          <div class="learning-icon">💼</div>
+          <h4>Interview Readiness</h4>
+          <p>Knowing how to introduce themselves, answer common HR questions,
+             and handle interview pressure is now a skill they carry with them.</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="--width: 85%"></div>
+          </div>
+          <span class="progress-label">Readiness Level: Strong</span>
+        </div>
+
+        <div class="learning-card reveal">
+          <div class="learning-icon">📄</div>
+          <h4>Resume Writing Knowledge</h4>
+          <p>Students can now independently write a clear, professional resume
+             that accurately showcases their strengths to potential employers.</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="--width: 88%"></div>
+          </div>
+          <span class="progress-label">Skill Level: Proficient</span>
+        </div>
+
+        <div class="learning-card reveal">
+          <div class="learning-icon">🎤</div>
+          <h4>Public Speaking Confidence</h4>
+          <p>Stage fear reduced significantly. Students now volunteer to speak,
+             present, and lead discussions — a visible change from day one to day sixteen.</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="--width: 92%"></div>
+          </div>
+          <span class="progress-label">Improvement: Excellent</span>
+        </div>
+
+        <div class="learning-card reveal">
+          <div class="learning-icon">🤝</div>
+          <h4>Team Collaboration Skills</h4>
+          <p>Working in diverse groups taught students how to respect differences,
+             share responsibilities, and achieve more together than alone.</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="--width: 87%"></div>
+          </div>
+          <span class="progress-label">Teamwork Score: Very Good</span>
+        </div>
+
+        <div class="learning-card reveal">
+          <div class="learning-icon">🧭</div>
+          <h4>Career Awareness</h4>
+          <p>Students left with a clearer picture of their career options, the
+             steps needed to get there, and the belief that those goals are achievable.</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="--width: 80%"></div>
+          </div>
+          <span class="progress-label">Awareness Level: Good</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =============================================
+       FOOTER
+  ============================================== -->
+  <footer class="footer">
+    <div class="container">
+
+      <!-- Footer top -->
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo-icon">🌱</span>
+          <span class="logo-text">Naandi Foundation</span>
+        </div>
+        <p class="footer-tagline">
+          Empowering Youth. Building Futures. Transforming Communities.
+        </p>
+      </div>
+
+      <!-- Footer divider -->
+      <div class="footer-divider"></div>
+
+      <!-- Footer details -->
+      <div class="footer-details">
+        <div class="footer-item">
+          <span class="footer-icon">🏛️</span>
+          <span>Training Program conducted by <strong>Naandi Foundation</strong></span>
+        </div>
+        <div class="footer-item">
+          <span class="footer-icon">📍</span>
+          <span>Government Women's College, Alangulam, Tirunelveli District, Tamil Nadu</span>
+        </div>
+        <div class="footer-item">
+          <span class="footer-icon">📅</span>
+          <span>16-Day Employability & Personality Development Program</span>
+        </div>
+      </div>
+
+      <!-- Footer bottom -->
+      <div class="footer-bottom">
+        <p>© 2024 Naandi Foundation. All rights reserved.</p>
+        <p>Made with ❤️ to celebrate student growth</p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- Our JavaScript file -->
+  <script src="script.js"></script>
+
+</body>
+</html>
